@@ -1,0 +1,7 @@
+# Secret & environment variables
+.env
+backend/.env
+*.env
+
+# Cache & virtual environment Python
+__pycache__/
