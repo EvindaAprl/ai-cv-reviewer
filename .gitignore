@@ -5,3 +5,4 @@ backend/.env
 
 # Cache & virtual environment Python
 __pycache__/
+.venv/
