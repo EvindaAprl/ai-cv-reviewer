@@ -1,9 +1,12 @@
 import os
+import io
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
+from pypdf import PdfReader
+from docx import Document
 
 # Load .env variables to the system
 load_dotenv()
@@ -25,7 +28,7 @@ class ReviewResult(BaseModel):
     strengths: list[str] = Field(..., description="Daftar poin kekuatan CV yang relevan dengan lowongan")
     improvements: list[str] = Field(..., description="Daftar saran perbaikan spesifik dan actionable")
 
-# Endpoint POST to Proceed Review
+# Endpoint POST to Proceed Review (Text)
 @app.post("/api/review-text", response_model=ReviewResult)
 def review_cv_text(payload: ReviewRequest):
     prompt = f"""
@@ -55,3 +58,42 @@ def review_cv_text(payload: ReviewRequest):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Gagal memproses dengan Gemini: {str(e)}")
+
+# Extract clean text from a .pdf or .docx file stored in temp memory (io.BytesIO)
+def extract_text_from_file(filename: str, content: bytes) -> str:
+    name = filename.lower()
+    if name.endswith(".pdf"):
+        reader = PdfReader(io.BytesIO(content))
+        pages_text = [page.extract_text() or "" for page in reader.pages]
+        return "\n".join(pages_text).strip()
+    
+    elif name.endswith(".docx"):
+        doc = Document(io.BytesIO(content))
+        paragraphs_text = [p.text for p in doc.paragraphs if p.text.strip()]
+        return "\n".join(paragraphs_text).strip()
+    
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="Format file tidak didukung. Gunakan file .pdf atau .docx."
+        )
+
+# Endpoint POST to Proceed Review (File)
+@app.post("/api/review-file", response_model=ReviewResult)
+async def review_cv_file(
+    cv_file: UploadFile = File(...),
+    job_description: str = Form(..., min_length=20)
+):
+    # Read file binary content asynchronously
+    file_bytes = await cv_file.read()
+    
+    # Extract text from the file
+    cv_text = extract_text_from_file(cv_file.filename, file_bytes)
+    if len(cv_text) < 50:
+        raise HTTPException(
+            status_code=400,
+            detail="Teks pada CV terlalu sedikit atau gagal terbaca (pastikan bukan PDF hasil scan gambar)."
+        )
+    
+    # Call review_cv_text function
+    return review_cv_text(ReviewRequest(cv_text=cv_text, job_description=job_description))
