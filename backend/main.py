@@ -7,6 +7,7 @@ from google import genai
 from google.genai import types
 from pypdf import PdfReader
 from docx import Document
+from fastapi.middleware.cors import CORSMiddleware
 
 # Load .env variables to the system
 load_dotenv()
@@ -15,6 +16,15 @@ load_dotenv()
 client = genai.Client()
 
 app = FastAPI(title="AI CV Reviewer API")
+
+# Configure CORS to allow cross-origin requests from the frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],   # Allow all origins for development; restrict to specific domains in production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Request Body From Frontend
 class ReviewRequest(BaseModel):
