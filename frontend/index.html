@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CV Reviewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI CV Reviewer</h1>
+      <p>Paste teks atau unggah CV (.pdf/.docx) beserta lowongan kerja untuk mendapatkan skor & evaluasi.</p>
+    </header>
+
+    <section class="card">
+      <div class="mode-switch">
+        <button id="btn-mode-text" class="active" type="button">Paste Teks</button>
+        <button id="btn-mode-file" type="button">Upload File</button>
+      </div>
+
+      <form id="review-form">
+        <!-- Input Mode Text -->
+        <div id="input-text-group" class="form-group">
+          <label for="cv-text">Isi CV (min. 50 karakter)</label>
+          <textarea id="cv-text" rows="6" placeholder="Tempel teks CV kamu di sini..."></textarea>
+        </div>
+
+        <!-- Input Mode File -->
+        <div id="input-file-group" class="form-group hidden">
+          <label for="cv-file">Upload File CV (.pdf atau .docx)</label>
+          <input id="cv-file" type="file" accept=".pdf,.docx" />
+        </div>
+
+        <!-- Input Job Description -->
+        <div class="form-group">
+          <label for="job-desc">Deskripsi Lowongan Kerja (min. 20 karakter)</label>
+          <textarea id="job-desc" rows="5" required placeholder="Tempel deskripsi lowongan kerja di sini..."></textarea>
+        </div>
+
+        <button id="submit-btn" type="submit">Analisis CV</button>
+      </form>
+
+      <p id="status-msg" class="status hidden"></p>
+    </section>
+
+    <!-- Result Section -->
+    <section id="result-section" class="card hidden">
+      <div class="score-box">
+        <span>Skor Kecocokan</span>
+        <strong id="res-score">0</strong>/100
+      </div>
+
+      <div class="result-block">
+        <h2>Ringkasan</h2>
+        <p id="res-summary"></p>
+      </div>
+
+      <div class="result-block">
+        <h2>Kekuatan</h2>
+        <ul id="res-strengths"></ul>
+      </div>
+
+      <div class="result-block">
+        <h2>Saran Perbaikan</h2>
+        <ul id="res-improvements"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

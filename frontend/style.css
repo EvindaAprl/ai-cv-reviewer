@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  color: #1f2937;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mode-switch button {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mode-switch button.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+#submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#submit-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #b91c1c;
+}
+
+.score-box {
+  text-align: center;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.score-box span {
+  display: block;
+  font-size: 0.85rem;
+  color: #1d4ed8;
+}
+
+.score-box strong {
+  font-size: 2.2rem;
+  color: #1e3a8a;
+}
+
+.result-block {
+  margin-bottom: 1rem;
+}
+
+.result-block h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.result-block ul {
+  padding-left: 1.2rem;
+}
+
+.result-block li {
+  margin-bottom: 0.35rem;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none;
+}
