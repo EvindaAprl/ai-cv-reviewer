@@ -1,5 +1,5 @@
-// Url FastAPI 
-const API_BASE_URL = "https://cautious-space-lamp-v759w6qr64gcwgpp-8000.app.github.dev/";
+// Backend server URL, e.g., "https://your-backend.com" (empty = same origin)
+const API_BASE_URL = "";
 
 let currentMode = "text";
 
