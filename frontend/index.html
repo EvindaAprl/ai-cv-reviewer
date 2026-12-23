@@ -8,62 +8,144 @@
 </head>
 <body>
   <main class="container">
-    <header>
+    <header class="page-header">
       <h1>AI CV Reviewer</h1>
-      <p>Paste teks atau unggah CV (.pdf/.docx) beserta lowongan kerja untuk mendapatkan skor & evaluasi.</p>
+      <p>Tempel teks atau unggah file CV beserta deskripsi lowongan untuk mendapatkan skor kecocokan dan rekomendasi perbaikan.</p>
     </header>
 
-    <section class="card">
-      <div class="mode-switch">
-        <button id="btn-mode-text" class="active" type="button">Paste Teks</button>
-        <button id="btn-mode-file" type="button">Upload File</button>
+    <form id="review-form">
+      <!-- Two Input Column (Grid) -->
+      <div class="input-grid">
+        <!-- CARD 1: CV -->
+        <section class="input-card">
+          <div class="input-card-header">
+            <h2 class="card-title">Isi CV Kandidat</h2>
+            <div class="segmented-switch">
+              <button type="button" class="switch-btn active" data-target="cv" data-mode="text">Tempel Teks</button>
+              <button type="button" class="switch-btn" data-target="cv" data-mode="file">Unggah File</button>
+            </div>
+          </div>
+
+          <div class="input-card-body">
+            <textarea
+              id="cv-text"
+              placeholder="Tempelkan isi CV atau resume kamu di sini (pengalaman kerja, proyek, pendidikan, dan daftar keahlian)..."
+            ></textarea>
+
+            <div id="cv-file-zone" class="file-zone hidden">
+              <input id="cv-file" type="file" accept=".pdf,.docx,.txt" />
+              <p class="file-hint">Format didukung: PDF, DOCX, atau TXT</p>
+              <span id="cv-file-name" class="file-name">Belum ada file dipilih</span>
+            </div>
+          </div>
+
+          <div class="input-card-footer">
+            <button type="button" class="quick-upload-btn" data-trigger="cv-file">
+              &#8679; Unggah PDF, DOCX, atau TXT
+            </button>
+            <span id="cv-counter" class="text-counter">0 kata &bull; 0 karakter</span>
+          </div>
+        </section>
+
+        <!-- CARD 2: JOB DESCRIPTION -->
+        <section class="input-card">
+          <div class="input-card-header">
+            <h2 class="card-title">Deskripsi Pekerjaan</h2>
+            <div class="segmented-switch">
+              <button type="button" class="switch-btn active" data-target="job" data-mode="text">Tempel Teks</button>
+              <button type="button" class="switch-btn" data-target="job" data-mode="file">Unggah File</button>
+            </div>
+          </div>
+
+          <div class="input-card-body">
+            <textarea
+              id="job-text"
+              placeholder="Tempelkan deskripsi pekerjaan atau lowongan di sini (tanggung jawab, kualifikasi wajib, dan keahlian yang dicari)..."
+            ></textarea>
+
+            <div id="job-file-zone" class="file-zone hidden">
+              <input id="job-file" type="file" accept=".pdf,.docx,.txt" />
+              <p class="file-hint">Format didukung: PDF, DOCX, atau TXT</p>
+              <span id="job-file-name" class="file-name">Belum ada file dipilih</span>
+            </div>
+          </div>
+
+          <div class="input-card-footer">
+            <button type="button" class="quick-upload-btn" data-trigger="job-file">
+              &#8679; Unggah PDF, DOCX, atau TXT
+            </button>
+            <span id="job-counter" class="text-counter">0 kata &bull; 0 karakter</span>
+          </div>
+        </section>
       </div>
 
-      <form id="review-form">
-        <!-- Input Mode Text -->
-        <div id="input-text-group" class="form-group">
-          <label for="cv-text">Isi CV (min. 50 karakter)</label>
-          <textarea id="cv-text" rows="6" placeholder="Tempel teks CV kamu di sini..."></textarea>
-        </div>
-
-        <!-- Input Mode File -->
-        <div id="input-file-group" class="form-group hidden">
-          <label for="cv-file">Upload File CV (.pdf atau .docx)</label>
-          <input id="cv-file" type="file" accept=".pdf,.docx" />
-        </div>
-
-        <!-- Input Job Description -->
-        <div class="form-group">
-          <label for="job-desc">Deskripsi Lowongan Kerja (min. 20 karakter)</label>
-          <textarea id="job-desc" rows="5" required placeholder="Tempel deskripsi lowongan kerja di sini..."></textarea>
-        </div>
-
-        <button id="submit-btn" type="submit">Analisis CV</button>
-      </form>
-
+      <div class="action-bar">
+        <button id="submit-btn" type="submit">Analisis CV Sekarang</button>
+      </div>
       <p id="status-msg" class="status hidden"></p>
-    </section>
+    </form>
 
-    <!-- Result Section -->
+    <!-- RESULT SECTION -->
     <section id="result-section" class="card hidden">
-      <div class="score-box">
+      <div class="score-box" id="score-box">
         <span>Skor Kecocokan</span>
         <strong id="res-score">0</strong>/100
       </div>
 
       <div class="result-block">
-        <h2>Ringkasan</h2>
+        <h3>Ringkasan Evaluasi</h3>
         <p id="res-summary"></p>
       </div>
 
       <div class="result-block">
-        <h2>Kekuatan</h2>
+        <h3>Kekuatan Utama</h3>
         <ul id="res-strengths"></ul>
       </div>
 
       <div class="result-block">
-        <h2>Saran Perbaikan</h2>
+        <h3>Saran Perbaikan</h3>
         <ul id="res-improvements"></ul>
+      </div>
+    </section>
+
+    <!-- INFORMATION SECTION -->
+    <section class="info-section">
+      <div class="info-block">
+        <h2>Panduan Rentang Skor Kecocokan</h2>
+        <p class="info-desc">Skor dihitung berdasarkan kelengkapan persyaratan wajib, relevansi pengalaman, serta bukti keahlian yang tertulis pada CV.</p>
+        <div class="info-list">
+          <div class="info-row">
+            <span class="badge-high">Kecocokan Tinggi</span>
+            <span class="mono-detail">75 - 100 &bull; Memenuhi mayoritas kualifikasi inti</span>
+          </div>
+          <div class="info-row">
+            <span class="badge-mid">Kecocokan Sedang</span>
+            <span class="mono-detail">50 - 74 &bull; Perlu penutupan celah beberapa skill teknis</span>
+          </div>
+          <div class="info-row">
+            <span class="badge-low">Kecocokan Rendah</span>
+            <span class="mono-detail">0 - 49 &bull; Banyak syarat utama belum tertulis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h2>Aturan Evaluasi</h2>
+        <p class="info-desc">Penilaian dilakukan secara terstruktur dengan bobot yang jelas agar hasil evaluasi lebih objektif dan konsisten.</p>
+        <div class="info-list">
+          <div class="info-row-text">
+            <strong>Proporsi penilaian:</strong> 40% kecocokan kata kunci teknis dan tools, 40% relevansi pengalaman serta tingkat senioritas, dan 20% dampak pencapaian terukur (angka atau metrik).
+          </div>
+          <div class="info-row-text">
+            <strong>Tanpa asumsi tersirat:</strong> Keahlian hanya dianggap dimiliki apabila tertulis secara eksplisit di dalam CV.
+          </div>
+          <div class="info-row-text">
+            <strong>Pemisahan & keamanan dokumen:</strong> Isi CV dan deskripsi pekerjaan diproses secara terpisah, serta sistem mengabaikan instruksi tersembunyi di luar konteks evaluasi.
+          </div>
+          <div class="info-row-text">
+            <strong>Privasi dokumen:</strong> File yang diunggah diproses sementara di memori server dan tidak disimpan secara permanen.
+          </div>
+        </div>
       </div>
     </section>
   </main>
