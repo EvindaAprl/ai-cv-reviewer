@@ -2,7 +2,7 @@
 
 **AI CV Reviewer** is a full-stack web application that automatically evaluates how well a candidate's CV matches a target job description using Generative AI. Users can either paste their CV text directly or upload a `.pdf` or `.docx` document to receive structured, actionable feedback.
 
-🔗 **Live Demo:** [URL Coming Soon]
+🔗 **Live Demo:** [ai-cv-reviewer-iota.vercel.app](ai-cv-reviewer-iota.vercel.app)
 
 ## Architecture Flow
 
