@@ -14,6 +14,22 @@
     </header>
 
     <form id="review-form">
+      <div class="top-toolbar">
+        <button id="btn-sample" type="button" class="secondary-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+          </svg>
+          Isi Contoh Data
+        </button>
+
+        <button id="btn-clear" type="button" class="secondary-btn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Bersihkan
+        </button>
+      </div>
       <!-- Two Input Column (Grid) -->
       <div class="input-grid">
         <!-- CARD 1: CV -->
@@ -36,6 +52,7 @@
               <input id="cv-file" type="file" accept=".pdf,.docx,.txt" />
               <p class="file-hint">Format didukung: PDF, DOCX, atau TXT</p>
               <span id="cv-file-name" class="file-name">Belum ada file dipilih</span>
+              <button type="button" id="cv-remove-file" class="remove-file-btn hidden">Hapus File</button>
             </div>
           </div>
 
@@ -67,6 +84,7 @@
               <input id="job-file" type="file" accept=".pdf,.docx,.txt" />
               <p class="file-hint">Format didukung: PDF, DOCX, atau TXT</p>
               <span id="job-file-name" class="file-name">Belum ada file dipilih</span>
+              <button type="button" id="job-remove-file" class="remove-file-btn hidden">Hapus File</button>
             </div>
           </div>
 

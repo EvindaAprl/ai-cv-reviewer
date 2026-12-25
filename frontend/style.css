@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,6 +17,7 @@ body {
   margin: 0 auto;
 }
 
+/* Page Header */
 .page-header {
   text-align: center;
   margin-bottom: 1.75rem;
@@ -34,6 +36,7 @@ body {
   margin: 0 auto;
 }
 
+/* Input Grid */
 .input-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -47,6 +50,7 @@ body {
   }
 }
 
+/* Input Cards */
 .input-card {
   background: #ffffff;
   border: 1px solid #e5e7eb;
@@ -119,33 +123,6 @@ body {
   color: #1f2937;
 }
 
-.file-zone {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 2rem 1rem;
-  margin: 1rem;
-  border: 2px dashed #d1d5db;
-  border-radius: 8px;
-  background: #f9fafb;
-  text-align: center;
-}
-
-.file-hint {
-  font-size: 0.82rem;
-  color: #6b7280;
-}
-
-.file-name {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #2563eb;
-  word-break: break-all;
-}
-
 .input-card-footer {
   display: flex;
   align-items: center;
@@ -176,9 +153,57 @@ body {
   color: #6b7280;
 }
 
+/* File Upload */
+.file-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 1rem;
+  margin: 1rem;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  text-align: center;
+}
+
+.file-hint {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.file-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+  word-break: break-all;
+}
+
+.remove-file-btn {
+  margin-top: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-file-btn:hover {
+  background: #fee2e2;
+}
+
+/* Action Buttons */
 .action-bar {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   margin-bottom: 0.75rem;
 }
 
@@ -186,7 +211,7 @@ body {
   width: 100%;
   max-width: 340px;
   padding: 0.8rem 1.5rem;
-  background: #111827;
+  background: #365fe8;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -197,7 +222,7 @@ body {
 }
 
 #submit-btn:hover {
-  background: #1f2937;
+  background: #294fcb;
 }
 
 #submit-btn:disabled {
@@ -205,6 +230,44 @@ body {
   cursor: not-allowed;
 }
 
+/* Top Toolbar */
+.top-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #cbd5e1;
+  color: #111827;
+}
+
+.secondary-btn:disabled {
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+}
+
+/* Status */
 .status {
   text-align: center;
   font-size: 0.9rem;
@@ -212,6 +275,7 @@ body {
   margin-bottom: 1.5rem;
 }
 
+/* Result Cards */
 .card {
   background: #ffffff;
   border: 1px solid #e5e7eb;
@@ -241,6 +305,45 @@ body {
   color: #1e3a8a;
 }
 
+.score-box.score-high {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.score-box.score-high span {
+  color: #047857;
+}
+
+.score-box.score-high strong {
+  color: #065f46;
+}
+
+.score-box.score-mid {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.score-box.score-mid span {
+  color: #b45309;
+}
+
+.score-box.score-mid strong {
+  color: #92400e;
+}
+
+.score-box.score-low {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.score-box.score-low span {
+  color: #b91c1c;
+}
+
+.score-box.score-low strong {
+  color: #991b1b;
+}
+
 .result-block {
   margin-bottom: 1.1rem;
 }
@@ -266,6 +369,7 @@ body {
   margin-bottom: 0.3rem;
 }
 
+/* Information Section */
 .info-section {
   margin-top: 2rem;
   padding-top: 1.5rem;
@@ -321,6 +425,7 @@ body {
   color: #374151;
 }
 
+/* Status Badges */
 .badge-high {
   color: #047857;
   font-weight: 700;
@@ -336,6 +441,7 @@ body {
   font-weight: 700;
 }
 
+/* Utility Classes */
 .mono-detail {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82rem;
